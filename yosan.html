@@ -5,93 +5,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>予算別ギフトの考え方｜ギフト選びナビ</title>
 <meta name="description" content="3,000円・5,000円・10,000円の価格帯ごとに、選びやすいギフトのジャンルと見栄えを良くする工夫を解説します。">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#FAF7FD] text-stone-800 antialiased">
+<body>
+<div class="progress" id="progress"></div>
 
-<header class="bg-white border-b border-purple-100 sticky top-0 z-40">
-  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-    <a href="index.html" class="font-bold text-lg text-stone-800">ギフト選び<span class="text-purple-400">ナビ</span></a>
-    <nav class="text-sm space-x-4">
-      <a href="index.html#articles" class="text-stone-600 hover:text-purple-500">記事一覧</a>
-      <a href="privacy.html" class="text-stone-600 hover:text-purple-500">運営者情報</a>
-    </nav>
-  </div>
+<header class="site-head">
+<div class="site-head-in">
+<a href="index.html" class="logo">ギフト選び<span class="accent">ナビ</span><small>GIFT NAVI</small></a>
+<nav class="site-nav">
+<a href="index.html#articles">記事一覧</a>
+<a href="index.html#numbers">相場の目安</a>
+<a href="privacy.html">運営者情報</a>
+</nav>
+</div>
 </header>
 
-<main class="max-w-3xl mx-auto px-4 py-10">
-  <p class="text-xs font-bold text-purple-500 bg-purple-50 inline-block px-2 py-1 rounded">予算別</p>
-  <h1 class="text-2xl sm:text-3xl font-bold mt-3 leading-snug">予算別ギフトの考え方｜3,000円・5,000円・10,000円の価格帯ごとに</h1>
+<main class="wrap-narrow">
+<nav class="crumbs">
+<a href="index.html">トップ</a><span class="sep">›</span><span>予算別</span><span class="sep">›</span><span>予算別ギフトの考え方</span>
+</nav>
 
-  <div class="bg-white rounded-2xl border border-purple-100 p-6 mt-6 space-y-5 leading-relaxed text-[15px]">
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">価格帯ごとに「選べるもの」は変わる</h2>
-    <p>贈り物は、予算の価格帯ごとに得意なジャンルがあります。同じ予算でも、ジャンル選びで印象は大きく変わります。ここでは代表的な3つの価格帯ごとに、方向性を整理しました。価格はあくまで目安で、商品や店舗によって異なります。</p>
+<span class="kicker">予算別</span>
+<h1 class="article-title">予算別ギフトの考え方<br>3,000円・5,000円・10,000円の価格帯ごとに</h1>
+<p class="lede">贈り物は、予算の価格帯ごとに得意なジャンルがあります。同じ予算でも、ジャンル選びで印象は大きく変わります。代表的な3つの価格帯ごとに、選びやすいジャンルと見栄えを良くする工夫を整理しました。</p>
+<div class="byline">
+<span class="who">ギフト編集部</span>
+<span>公開：2026年11月25日</span>
+<span>読了目安：約5分</span>
+</div>
 
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">3,000円前後｜プチギフト・お返しに</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>焼き菓子の詰め合わせ、紅茶・コーヒーのセットなど「消えもの」が中心</li>
-      <li>タオルやハンカチなどの日用品は、ブランドものや今治タオルのような品質訴求のあるものが選びやすい価格帯です</li>
-      <li>洗剤や入浴剤のセットも実用的で、内祝いのお返しによく使われます</li>
-      <li>個包装で分けられるものは、職場へのお返しにも向いています</li>
-    </ul>
+<figure class="photo">
+<img src="https://images.pexels.com/photos/5467102/pexels-photo-5467102.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="金のリボンを結んだギフトを手に持つ様子">
+<figcaption>Photo: Pexels</figcaption>
+</figure>
 
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">5,000円前後｜一番使いやすい価格帯</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>食品ギフト（スープ・ジュース・調味料セットなど）の選択肢が広がります</li>
-      <li>カタログギフトの入門コースもこの価格帯から選べます</li>
-      <li>ペアの食器やグラス、ペアタオルセットなど「ふたり向け」の品も視野に入ります</li>
-      <li>出産祝いや結婚祝いの標準的な予算として、最も品数が豊富な価格帯です</li>
-    </ul>
+<nav class="toc">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#intro">価格帯ごとに「選べるもの」は変わる</a></li>
+<li><a href="#p3000">3,000円前後｜プチギフト・お返しに</a></li>
+<li><a href="#p5000">5,000円前後｜一番使いやすい価格帯</a></li>
+<li><a href="#p10000">10,000円前後｜しっかりした贈答に</a></li>
+<li><a href="#tips">見栄えを良くする工夫</a></li>
+<li><a href="#checklist">チェックリスト</a></li>
+</ol>
+</nav>
 
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">10,000円前後｜しっかりした贈答に</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>高級食品（ブランド肉や海産物の詰め合わせなど）や、カタログギフトの中位コースが選べます</li>
-      <li>調理家電や寝具など、実用性の高い「もの」も選択肢になります</li>
-      <li>親族や特にお世話になった方へのお祝い、お返しに向いた価格帯です</li>
-      <li>品物に迷う場合はカタログギフトにすると、相手の好みに委ねられます</li>
-    </ul>
+<div class="prose">
 
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">見栄えを良くする工夫</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li><strong>のしと包装</strong>：デパートやギフト専門店の包装は、それだけで「きちんとした贈り物」の印象になります</li>
-      <li><strong>メッセージカード</strong>：一言添えるだけで、同じ品物でも気持ちの伝わり方が変わります</li>
-      <li><strong>バラバラにしない</strong>：低予算の場合は小物を複数組み合わせるより、1品に絞った方が見栄えがします</li>
-      <li><strong>相場から外れすぎない</strong>：高すぎる贈り物は相手の負担（お返しの気遣い）になることもあります</li>
-    </ul>
+<section id="intro">
+<h2><span class="no">01</span>価格帯ごとに「選べるもの」は変わる</h2>
+<p>贈り物は、予算の価格帯ごとに得意なジャンルがあります。同じ予算でも、ジャンル選びで印象は大きく変わります。ここでは代表的な3つの価格帯ごとに、方向性を整理しました。価格はあくまで目安で、商品や店舗によって異なります。</p>
+</section>
 
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">チェックリスト</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>相手との関係性と場面に合った価格帯にした</li>
-      <li>価格帯に合ったジャンルから選んだ</li>
-      <li>のし・包装・メッセージの用意をした</li>
-    </ul>
-    <p class="text-sm text-stone-500">※価格や相場には地域や時期による違いがあります。この記事は一般的な目安としてご覧ください。</p>
-  </div>
-  <div class="bg-white rounded-2xl border border-stone-200 p-6 mt-6">
-    <h2 class="font-bold text-lg border-l-4 border-purple-400 pl-3">関連記事</h2>
-    <ul class="mt-4 space-y-2 leading-relaxed">
-      <li><a href="catalog.html" class="text-stone-600 font-bold underline">カタログギフトの選び方｜コース価格と掲載点数、交換の手間、デジタル型</a></li>
-      <li><a href="shussan.html" class="text-stone-600 font-bold underline">出産祝いの選び方｜予算相場、避けた方がいいもの、のしの基本</a></li>
-      <li><a href="kekkon.html" class="text-stone-600 font-bold underline">結婚祝いの選び方｜予算相場、タブーとされる品目、連名の考え方</a></li>
-      <li><a href="uchiwai.html" class="text-stone-600 font-bold underline">内祝い・お返しの基本｜半返しの目安、贈る時期、品物のタイプ</a></li>
-    </ul>
-  </div>
+<figure class="photo mid">
+<img src="https://images.pexels.com/photos/11112057/pexels-photo-11112057.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="赤いリボンを結んだギフトボックスのクローズアップ">
+<figcaption>Photo: Daka / Pexels</figcaption>
+</figure>
 
+<section id="p3000">
+<h2><span class="no">02</span>3,000円前後｜プチギフト・お返しに</h2>
+<ul>
+<li>焼き菓子の詰め合わせ、紅茶・コーヒーのセットなど「消えもの」が中心</li>
+<li>タオルやハンカチなどの日用品は、ブランドものや今治タオルのような品質訴求のあるものが選びやすい価格帯です</li>
+<li>洗剤や入浴剤のセットも実用的で、内祝いのお返しによく使われます</li>
+<li>個包装で分けられるものは、職場へのお返しにも向いています</li>
+</ul>
+</section>
 
-  <div class="mt-8 text-center">
-    <a href="index.html#articles" class="text-purple-500 font-bold underline">記事一覧に戻る</a>
-  </div>
+<div class="memo">
+<p class="memo-label">編集部のメモ</p>
+<p>価格帯の記事を書くときに意識しているのは、「安い＝手抜き」という印象を持たせないことです。3,000円台でも、ジャンルと包装を選べば十分に気持ちは伝わります。金額の大小ではなく、価格帯ごとの得意分野を知ることが大切だと考えています。</p>
+<p class="sign">─ ギフト編集部</p>
+</div>
+
+<section id="p5000">
+<h2><span class="no">03</span>5,000円前後｜一番使いやすい価格帯</h2>
+<ul>
+<li>食品ギフト（スープ・ジュース・調味料セットなど）の選択肢が広がります</li>
+<li>カタログギフトの入門コースもこの価格帯から選べます</li>
+<li>ペアの食器やグラス、ペアタオルセットなど「ふたり向け」の品も視野に入ります</li>
+<li>出産祝いや結婚祝いの標準的な予算として、最も品数が豊富な価格帯です</li>
+</ul>
+</section>
+
+<section id="p10000">
+<h2><span class="no">04</span>10,000円前後｜しっかりした贈答に</h2>
+<ul>
+<li>高級食品（ブランド肉や海産物の詰め合わせなど）や、カタログギフトの中位コースが選べます</li>
+<li>調理家電や寝具など、実用性の高い「もの」も選択肢になります</li>
+<li>親族や特にお世話になった方へのお祝い、お返しに向いた価格帯です</li>
+<li>品物に迷う場合はカタログギフトにすると、相手の好みに委ねられます</li>
+</ul>
+</section>
+
+<section id="tips">
+<h2><span class="no">05</span>見栄えを良くする工夫</h2>
+<ul>
+<li><strong>のしと包装</strong>：デパートやギフト専門店の包装は、それだけで「きちんとした贈り物」の印象になります</li>
+<li><strong>メッセージカード</strong>：一言添えるだけで、同じ品物でも気持ちの伝わり方が変わります</li>
+<li><strong>バラバラにしない</strong>：低予算の場合は小物を複数組み合わせるより、1品に絞った方が見栄えがします</li>
+<li><strong>相場から外れすぎない</strong>：高すぎる贈り物は相手の負担（お返しの気遣い）になることもあります</li>
+</ul>
+</section>
+
+<section id="checklist">
+<h2><span class="no">06</span>チェックリスト</h2>
+<ul class="check">
+<li><input type="checkbox"><span class="tx">相手との関係性と場面に合った価格帯にした</span></li>
+<li><input type="checkbox"><span class="tx">価格帯に合ったジャンルから選んだ</span></li>
+<li><input type="checkbox"><span class="tx">のし・包装・メッセージの用意をした</span></li>
+</ul>
+<p class="note">※価格や相場には地域や時期による違いがあります。この記事は一般的な目安としてご覧ください。</p>
+</section>
+
+</div>
+
+<div class="author-box">
+<div class="author-mark">ギ</div>
+<div>
+<h3>ギフト編集部</h3>
+<p>贈り物の相場とマナーをテーマに、一般的な慣習や公表されている目安をもとに記事を編集しています。慣習には地域や家庭による違いがあるため、記事では断定を避け、目安としてお使いいただける書き方を心がけています。</p>
+</div>
+</div>
+
+<nav class="prevnext">
+<a href="uchiwai.html"><span class="dir">← 前の記事</span><span class="ttl">内祝い・お返しの基本｜半返しの目安、贈る時期、品物のタイプ</span></a>
+<span class="empty">これが最初の記事です</span>
+</nav>
+
+<div class="related">
+<div class="related-head"><h2>関連記事</h2></div>
+<ul>
+<li><a href="catalog.html">カタログギフトの選び方｜コース価格と掲載点数、交換の手間、デジタル型<span class="arr">→</span></a></li>
+<li><a href="shussan.html">出産祝いの選び方｜予算相場、避けた方がいいもの、のしの基本<span class="arr">→</span></a></li>
+<li><a href="kekkon.html">結婚祝いの選び方｜予算相場、タブーとされる品目、連名の考え方<span class="arr">→</span></a></li>
+<li><a href="uchiwai.html">内祝い・お返しの基本｜半返しの目安、贈る時期、品物のタイプ<span class="arr">→</span></a></li>
+</ul>
+</div>
 </main>
 
-<footer class="bg-white border-t border-purple-100">
-  <div class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-stone-500 space-y-2">
-    <p>本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。</p>
-    <p>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
-    <p><a href="privacy.html" class="underline">プライバシーポリシー・運営者情報</a></p>
-    <p>© ギフト編集部</p>
-  </div>
+<footer class="site-foot">
+<div class="foot-in">
+<p class="foot-logo">ギフト選び<span class="accent">ナビ</span></p>
+<nav class="foot-nav">
+<a href="index.html">トップ</a>
+<a href="index.html#articles">記事一覧</a>
+<a href="privacy.html">プライバシーポリシー・運営者情報</a>
+</nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note" style="margin-top:.6rem;">© ギフト編集部</p>
+</div>
 </footer>
 
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('ul.check li').forEach(function(li){
+    var box=li.querySelector('input[type="checkbox"]');
+    if(!box)return;
+    box.addEventListener('change',function(){li.classList.toggle('done',box.checked);});
+    li.addEventListener('click',function(e){if(e.target!==box){box.checked=!box.checked;li.classList.toggle('done',box.checked);}});
+  });
+})();
+</script>
 </body>
 </html>
