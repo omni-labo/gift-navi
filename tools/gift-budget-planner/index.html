@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ギフト予算プランナー｜年間の贈り物の予算合計と月平均を計算｜ギフト選びナビ</title>
+<meta name="description" content="誕生日・お歳暮・内祝いなど、年間の贈り物の相手と予算を入れるだけで、年間合計と1か月あたりの平均額を計算する無料ツールです。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF6EC;
+  --paper-deep:#F4EBD8;
+  --ink:#3B2A2C;
+  --ink-soft:#6B585A;
+  --ink-faint:#9A8A8C;
+  --wine:#7C2233;
+  --wine-deep:#5E1624;
+  --wine-soft:#F3E3E0;
+  --gold:#B08A3C;
+  --gold-soft:#C9A961;
+  --line:#DECFA9;
+  --line-dark:#4A2E33;
+  --card:#FFFDF6;
+  --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --latin:"Cormorant Garamond","Zen Old Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--wine);color:#fff;}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem;}
+
+/* ---------- ヘッダー ---------- */
+.site-head{border-bottom:2px solid var(--line-dark);background:var(--paper);}
+.site-head-in{max-width:46rem;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{font-family:var(--serif);font-weight:900;font-size:1.15rem;letter-spacing:.05em;text-decoration:none;color:var(--wine-deep);white-space:nowrap;}
+.logo .accent{color:var(--wine);}
+.logo small{display:block;font-family:var(--sans);font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--ink-faint);margin-top:.1rem;}
+.head-link{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;}
+.head-link:hover{color:var(--wine);border-bottom-color:var(--wine);}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:2.2rem 0 1.2rem;text-align:center;}
+.hero .kicker{font-family:var(--latin);font-size:.78rem;letter-spacing:.32em;color:var(--gold);font-weight:600;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;letter-spacing:.03em;margin:.7rem 0 .8rem;}
+.hero p{color:var(--ink-soft);font-size:.95rem;max-width:34rem;margin:0 auto;}
+
+/* ---------- 入力カード ---------- */
+.tool-card{
+  background:var(--card);
+  border:1.5px solid var(--line-dark);
+  border-radius:14px;
+  padding:1.6rem 1.4rem;
+  margin:1.6rem 0 1rem;
+  box-shadow:0 4px 0 var(--paper-deep);
+}
+.gift-row{
+  display:grid;
+  grid-template-columns:1.15fr 1fr 1fr .62fr auto;
+  gap:.7rem;
+  align-items:end;
+  padding:.85rem 0;
+  border-bottom:1px dashed var(--line);
+}
+.gift-row:first-child{padding-top:0;}
+.gift-row label{display:block;font-weight:700;font-size:.8rem;margin-bottom:.3rem;color:var(--ink-soft);}
+.gift-row select,.gift-row input{
+  width:100%;
+  font-family:var(--sans);font-size:.98rem;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem;background:#fff;
+}
+.gift-row select:focus,.gift-row input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+.row-del{
+  font-family:var(--sans);font-size:.8rem;font-weight:600;cursor:pointer;
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:999px;
+  padding:.5rem .85rem;white-space:nowrap;
+}
+.row-del:hover{border-color:var(--wine);color:var(--wine-deep);}
+.row-add{
+  font-family:var(--sans);font-size:.88rem;font-weight:700;cursor:pointer;
+  background:var(--wine-soft);color:var(--wine-deep);border:1.5px solid var(--wine);
+  border-radius:999px;padding:.5rem 1.2rem;margin:1rem 0 1.2rem;
+}
+.row-add:hover{background:var(--wine);color:#fff;}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;
+  background:var(--wine);color:#fff;border:none;border-radius:10px;padding:.65rem 1.6rem;
+  transition:background .15s;width:100%;
+}
+.btn:hover{background:var(--wine-deep);}
+.btn-sub{
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);
+  font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-weight:600;font-family:var(--sans);
+}
+.btn-sub:hover{border-color:var(--wine);color:var(--wine-deep);}
+.form-error{display:none;color:var(--wine-deep);font-size:.88rem;font-weight:600;margin-top:.7rem;}
+.privacy-note{margin-top:1rem;font-size:.8rem;color:var(--ink-faint);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:.55rem .8rem;}
+
+/* ---------- 結果 ---------- */
+.result-head{display:none;margin:2rem 0 .4rem;}
+.result-head h2{font-family:var(--serif);font-size:1.35rem;font-weight:900;letter-spacing:.03em;}
+.result-head p{color:var(--ink-soft);font-size:.9rem;margin-top:.3rem;}
+.result-actions{display:none;margin:.8rem 0 0;}
+.result-grid{margin-top:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.item{
+  background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);
+  border-radius:10px;padding:1.1rem 1.2rem;
+}
+.item.cat-total{border-left-color:var(--wine);}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);}
+.item h3{font-family:var(--serif);font-size:1.12rem;font-weight:900;margin:.45rem 0 .2rem;}
+.item .big{font-weight:700;font-size:1.25rem;}
+.item .big .num{font-size:1.8rem;color:var(--wine-deep);font-family:var(--serif);}
+.item .formula{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;}
+.item .note{font-size:.88rem;color:var(--ink-soft);margin-top:.45rem;}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-top:.6rem;}
+.sum-cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;text-align:center;}
+.sum-cell .cap{font-size:.75rem;font-weight:700;color:var(--ink-soft);letter-spacing:.05em;}
+.sum-cell .val{font-family:var(--serif);font-weight:900;font-size:1.3rem;color:var(--wine-deep);}
+.sum-cell .val small{font-size:.8rem;}
+table.detail{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.5rem;}
+table.detail th,table.detail td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;}
+table.detail th{font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em;}
+table.detail td.amount,table.detail th.amount{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- 関連リンク・注意書き・フッター ---------- */
+.related{margin:2.2rem 0 0;}
+.related h2{font-family:var(--serif);font-size:1.1rem;font-weight:900;margin-bottom:.6rem;}
+.related ul{list-style:none;}
+.related li{border-bottom:1px solid var(--line);}
+.related a{display:block;padding:.65rem .2rem;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink);}
+.related a:hover{color:var(--wine);}
+.related .arr{color:var(--wine);margin-left:.4rem;}
+.disclaimer{
+  margin:2.2rem 0;background:var(--paper-deep);border-radius:10px;padding:1.1rem 1.2rem;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.disclaimer h2{font-size:.95rem;font-family:var(--serif);color:var(--ink);margin-bottom:.4rem;}
+.disclaimer ul{padding-left:1.2rem;}
+.site-foot{border-top:1px solid var(--line);margin-top:2.6rem;padding:1.4rem 0 2.2rem;text-align:center;font-size:.82rem;color:var(--ink-faint);}
+.site-foot a{color:var(--ink-soft);font-weight:600;text-decoration:none;}
+.site-foot a:hover{color:var(--wine);}
+
+@media (max-width:640px){
+  .tool-card{padding:1.3rem 1rem;}
+  .gift-row{grid-template-columns:1fr 1fr;}
+  .sum-grid{grid-template-columns:1fr;}
+  .item{padding:1rem;}
+}
+@media print{
+  .tool-card,.result-actions,.site-head,.hero p{display:none;}
+  body{background:#fff;}
+  .item{break-inside:avoid;border:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="logo" href="../../">ギフト選び<span class="accent">ナビ</span><small>FREE TOOL</small></a>
+    <a class="head-link" href="../../">記事一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">FREE TOOL</p>
+    <h1>ギフト予算プランナー</h1>
+    <p>誕生日、お歳暮、内祝い、クリスマス……。1年を通して贈る相手と予算を並べてみると、贈り物の出費の全体像が見えてきます。場面ごとに予算と回数を入れるだけで、年間合計と1か月あたりの平均額を計算します。</p>
+  </section>
+
+  <section class="tool-card" aria-label="入力フォーム">
+    <div id="rows"></div>
+    <button type="button" class="row-add" id="add-row">＋ 贈り物を追加する</button>
+    <button type="button" class="btn" id="calc">年間合計を計算する</button>
+    <p class="form-error" id="form-error">予算と回数を入れた行が1つ以上必要です。</p>
+    <p class="privacy-note">入力した相手の名前や予算は、お使いのブラウザの中だけで計算に使われます。サーバーへの送信や保存は一切行いません。</p>
+  </section>
+
+  <section aria-live="polite">
+    <div class="result-head" id="result-head">
+      <h2>わが家のギフト予算</h2>
+      <p id="result-sub"></p>
+    </div>
+    <div class="result-grid" id="result-grid"></div>
+    <div class="result-actions" id="result-actions">
+      <button type="button" class="btn-sub" id="print-btn">この結果を印刷する</button>
+    </div>
+  </section>
+
+  <nav class="related">
+    <h2>あわせて読みたい</h2>
+    <ul>
+      <li><a href="../../yosan.html">予算別ギフトの考え方｜3,000円・5,000円・10,000円の価格帯ごとに<span class="arr">→</span></a></li>
+      <li><a href="../../christmas-yosan.html">クリスマスギフトの予算の決め方｜贈る相手別の相場感<span class="arr">→</span></a></li>
+      <li><a href="../../uchiwai.html">内祝い・お返しの基本｜半返しの目安、贈る時期、品物のタイプ<span class="arr">→</span></a></li>
+      <li><a href="../../oseibo.html">お歳暮の基本｜贈る時期の目安、金額相場、喪中の扱い<span class="arr">→</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="disclaimer">
+    <h2>ご利用にあたって</h2>
+    <ul>
+      <li>このツールは、年間の贈り物の予算を「見える化」するための計算ツールです。金額の相場そのものは、相手との関係性や地域の慣習で変わります。相場の目安はサイト内の各記事で解説しています。</li>
+      <li>内祝いや香典返しは「いただいた金額の半額程度（半返し）」が目安とされます。受け取った金額が決まってから予算を入れる行と、誕生日のように毎年決まっている行を分けておくと、年間の見通しが立てやすくなります。</li>
+      <li>月平均は年間合計を12で割った目安です。お歳暮やクリスマスのように特定の月に集中する出費は、月平均とは別に、その月の分を意識しておくと安心です。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="../../">ギフト選びナビ</a> の無料ツールです</p>
+  <p>贈り物の相場とマナーの詳しい解説はサイト内の記事をご覧ください。</p>
+  <p style="margin-top:.6rem;">© ギフト編集部</p>
+</footer>
+
+<script>
+'use strict';
+/* ================================================================
+   計算ロジック
+   rows: [{scene, who, budget, times}]
+   年間合計 = Σ(budget × times)、月平均 = 年間合計 ÷ 12
+   ================================================================ */
+var SCENES = ['誕生日','結婚祝い','出産祝い','内祝い・お返し','入学祝い','お歳暮','お中元','クリスマス','父の日・母の日','手土産・その他'];
+var MAX_BUDGET = 1000000;
+var MAX_TIMES = 50;
+
+function clampNum(v, min, max) {
+  v = parseInt(v, 10);
+  if (isNaN(v)) v = min;
+  if (v < min) v = min;
+  if (v > max) v = max;
+  return v;
+}
+function formatYen(n) {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcGiftBudget(rows) {
+  var items = [];
+  var bySceneMap = {};
+  var total = 0;
+  var count = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var scene = SCENES.indexOf(rows[i].scene) >= 0 ? rows[i].scene : '手土産・その他';
+    var budget = clampNum(rows[i].budget, 0, MAX_BUDGET);
+    var times = clampNum(rows[i].times, 0, MAX_TIMES);
+    var subtotal = budget * times;
+    if (subtotal <= 0) continue;
+    items.push({ scene: scene, who: String(rows[i].who || ''), budget: budget, times: times, subtotal: subtotal });
+    total += subtotal;
+    count += times;
+    if (!bySceneMap[scene]) bySceneMap[scene] = { scene: scene, subtotal: 0, count: 0 };
+    bySceneMap[scene].subtotal += subtotal;
+    bySceneMap[scene].count += times;
+  }
+  var byScene = Object.keys(bySceneMap).map(function (k) { return bySceneMap[k]; });
+  byScene.sort(function (a, b) { return b.subtotal - a.subtotal; });
+  return {
+    items: items,
+    byScene: byScene,
+    total: total,
+    monthly: Math.round(total / 12),
+    count: count
+  };
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function renderResult(r) {
+  var html = '';
+  html += '<article class="item cat-total">'
+    + '<div class="item-head"><span class="chip">年間合計</span></div>'
+    + '<h3>1年間の贈り物の予算</h3>'
+    + '<div class="sum-grid">'
+    + '<div class="sum-cell"><p class="cap">年間合計</p><p class="val">' + formatYen(r.total) + '<small> 円</small></p></div>'
+    + '<div class="sum-cell"><p class="cap">1か月あたり平均</p><p class="val">' + formatYen(r.monthly) + '<small> 円</small></p></div>'
+    + '<div class="sum-cell"><p class="cap">贈る回数</p><p class="val">' + r.count + '<small> 回</small></p></div>'
+    + '</div>'
+    + '<p class="note">毎月の給料日に ' + formatYen(r.monthly) + ' 円ずつ「ギフト用」として分けておくと、お歳暮やクリスマスのように出費が重なる月も、家計の中で慌てずに済みます。</p>'
+    + '</article>';
+  var rowsHtml = '';
+  for (var i = 0; i < r.byScene.length; i++) {
+    var s = r.byScene[i];
+    rowsHtml += '<tr><td>' + esc(s.scene) + '</td><td class="amount">' + s.count + ' 回</td><td class="amount">' + formatYen(s.subtotal) + ' 円</td></tr>';
+  }
+  html += '<article class="item">'
+    + '<div class="item-head"><span class="chip">内訳</span></div>'
+    + '<h3>場面別の合計</h3>'
+    + '<table class="detail"><thead><tr><th>場面</th><th class="amount">回数</th><th class="amount">年間金額</th></tr></thead><tbody>'
+    + rowsHtml
+    + '</tbody></table>'
+    + '</article>';
+  var detailHtml = '';
+  for (var j = 0; j < r.items.length; j++) {
+    var it = r.items[j];
+    detailHtml += '<tr><td>' + esc(it.scene) + (it.who ? '（' + esc(it.who) + '）' : '') + '</td><td class="amount">' + formatYen(it.budget) + ' 円 × ' + it.times + ' 回</td><td class="amount">' + formatYen(it.subtotal) + ' 円</td></tr>';
+  }
+  html += '<article class="item">'
+    + '<div class="item-head"><span class="chip">明細</span></div>'
+    + '<h3>入力した贈り物の一覧</h3>'
+    + '<table class="detail"><thead><tr><th>場面（相手）</th><th class="amount">予算 × 回数</th><th class="amount">小計</th></tr></thead><tbody>'
+    + detailHtml
+    + '</tbody></table>'
+    + '<p class="note">金額が大きい場面は、相場の記事と見比べて「相手に負担をかけない範囲」かどうかの確認にも使えます。</p>'
+    + '</article>';
+  return html;
+}
+
+/* ================================================================
+   画面初期化（ブラウザ環境でのみ実行）
+   ================================================================ */
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.getElementById) {
+  document.addEventListener('DOMContentLoaded', function () {
+    var rowsBox = document.getElementById('rows');
+    var error = document.getElementById('form-error');
+    var head = document.getElementById('result-head');
+    var sub = document.getElementById('result-sub');
+    var grid = document.getElementById('result-grid');
+    var actions = document.getElementById('result-actions');
+
+    var DEFAULT_ROWS = [
+      { scene: '誕生日', who: '母', budget: 5000, times: 1 },
+      { scene: '誕生日', who: '父', budget: 5000, times: 1 },
+      { scene: 'お歳暮', who: '実家', budget: 5000, times: 1 },
+      { scene: 'クリスマス', who: '子ども', budget: 10000, times: 1 }
+    ];
+
+    function sceneOptions(selected) {
+      var html = '';
+      for (var i = 0; i < SCENES.length; i++) {
+        html += '<option value="' + SCENES[i] + '"' + (SCENES[i] === selected ? ' selected' : '') + '>' + SCENES[i] + '</option>';
+      }
+      return html;
+    }
+    function addRow(data) {
+      data = data || { scene: '誕生日', who: '', budget: 5000, times: 1 };
+      var div = document.createElement('div');
+      div.className = 'gift-row';
+      div.innerHTML =
+        '<div><label>場面</label><select class="f-scene">' + sceneOptions(data.scene) + '</select></div>'
+        + '<div><label>相手・メモ</label><input type="text" class="f-who" maxlength="20" placeholder="例：母" value="' + esc(data.who) + '"></div>'
+        + '<div><label>1回の予算（円）</label><input type="number" class="f-budget" min="0" max="1000000" step="500" inputmode="numeric" value="' + data.budget + '"></div>'
+        + '<div><label>年間の回数</label><input type="number" class="f-times" min="0" max="50" step="1" inputmode="numeric" value="' + data.times + '"></div>'
+        + '<button type="button" class="row-del">削除</button>';
+      div.querySelector('.row-del').addEventListener('click', function () {
+        div.parentNode.removeChild(div);
+      });
+      rowsBox.appendChild(div);
+    }
+    for (var i = 0; i < DEFAULT_ROWS.length; i++) addRow(DEFAULT_ROWS[i]);
+    document.getElementById('add-row').addEventListener('click', function () { addRow(); });
+
+    function calc() {
+      var rowEls = rowsBox.querySelectorAll('.gift-row');
+      var rows = [];
+      for (var i = 0; i < rowEls.length; i++) {
+        rows.push({
+          scene: rowEls[i].querySelector('.f-scene').value,
+          who: rowEls[i].querySelector('.f-who').value,
+          budget: rowEls[i].querySelector('.f-budget').value,
+          times: rowEls[i].querySelector('.f-times').value
+        });
+      }
+      var r = calcGiftBudget(rows);
+      if (r.total <= 0) {
+        error.style.display = 'block';
+        return;
+      }
+      error.style.display = 'none';
+      sub.textContent = '場面 ' + r.byScene.length + ' 種類・合計 ' + r.count + ' 回分で計算しました。まずは全体像をつかみ、金額の大きい場面から相場と見比べてみてください。';
+      grid.innerHTML = renderResult(r);
+      head.style.display = 'block';
+      actions.style.display = 'block';
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('calc').addEventListener('click', calc);
+    document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+  });
+}
+</script>
+</body>
+</html>
