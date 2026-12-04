@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内祝い・お返し金額計算ツール｜半返し〜3分の1返しの目安と金額帯別のおすすめ｜ギフト選びナビ</title>
+<meta name="description" content="いただいた金額を入れるだけで、内祝いや香典返しのお返しの目安（半返し〜3分の1返し）と、金額帯別のおすすめカテゴリを表示する無料ツールです。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF6EC;
+  --paper-deep:#F4EBD8;
+  --ink:#3B2A2C;
+  --ink-soft:#6B585A;
+  --ink-faint:#9A8A8C;
+  --wine:#7C2233;
+  --wine-deep:#5E1624;
+  --wine-soft:#F3E3E0;
+  --gold:#B08A3C;
+  --gold-soft:#C9A961;
+  --line:#DECFA9;
+  --line-dark:#4A2E33;
+  --card:#FFFDF6;
+  --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --latin:"Cormorant Garamond","Zen Old Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--wine);color:#fff;}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem;}
+
+/* ---------- ヘッダー ---------- */
+.site-head{border-bottom:2px solid var(--line-dark);background:var(--paper);}
+.site-head-in{max-width:46rem;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{font-family:var(--serif);font-weight:900;font-size:1.15rem;letter-spacing:.05em;text-decoration:none;color:var(--wine-deep);white-space:nowrap;}
+.logo .accent{color:var(--wine);}
+.logo small{display:block;font-family:var(--sans);font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--ink-faint);margin-top:.1rem;}
+.head-link{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;}
+.head-link:hover{color:var(--wine);border-bottom-color:var(--wine);}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:2.2rem 0 1.2rem;text-align:center;}
+.hero .kicker{font-family:var(--latin);font-size:.78rem;letter-spacing:.32em;color:var(--gold);font-weight:600;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;letter-spacing:.03em;margin:.7rem 0 .8rem;}
+.hero p{color:var(--ink-soft);font-size:.95rem;max-width:34rem;margin:0 auto;}
+
+/* ---------- 入力カード ---------- */
+.tool-card{
+  background:var(--card);
+  border:1.5px solid var(--line-dark);
+  border-radius:14px;
+  padding:1.6rem 1.4rem;
+  margin:1.6rem 0 1rem;
+  box-shadow:0 4px 0 var(--paper-deep);
+}
+.tool-card label.field-label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.5rem;}
+.num-field{margin-bottom:1.1rem;}
+.num-field select,.num-field input{
+  width:100%;
+  font-family:var(--sans);font-size:1.05rem;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:#fff;
+}
+.num-field select:focus,.num-field input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+.num-field .unit-note{font-size:.78rem;color:var(--ink-faint);margin-top:.25rem;}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;
+  background:var(--wine);color:#fff;border:none;border-radius:10px;padding:.65rem 1.6rem;
+  transition:background .15s;width:100%;
+}
+.btn:hover{background:var(--wine-deep);}
+.btn-sub{
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);
+  font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-weight:600;font-family:var(--sans);
+}
+.btn-sub:hover{border-color:var(--wine);color:var(--wine-deep);}
+.form-error{display:none;color:var(--wine-deep);font-size:.88rem;font-weight:600;margin-top:.7rem;}
+.privacy-note{margin-top:1rem;font-size:.8rem;color:var(--ink-faint);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:.55rem .8rem;}
+
+/* ---------- 結果 ---------- */
+.result-head{display:none;margin:2rem 0 .4rem;}
+.result-head h2{font-family:var(--serif);font-size:1.35rem;font-weight:900;letter-spacing:.03em;}
+.result-head p{color:var(--ink-soft);font-size:.9rem;margin-top:.3rem;}
+.result-actions{display:none;margin:.8rem 0 0;}
+.result-grid{margin-top:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.item{
+  background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);
+  border-radius:10px;padding:1.1rem 1.2rem;
+}
+.item.cat-main{border-left-color:var(--wine);}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);}
+.item h3{font-family:var(--serif);font-size:1.12rem;font-weight:900;margin:.45rem 0 .2rem;}
+.item .big{font-weight:700;font-size:1.25rem;}
+.item .big .num{font-size:1.8rem;color:var(--wine-deep);font-family:var(--serif);}
+.item .formula{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;}
+.item .note{font-size:.88rem;color:var(--ink-soft);margin-top:.45rem;}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem;}
+.sum-cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;text-align:center;}
+.sum-cell .cap{font-size:.75rem;font-weight:700;color:var(--ink-soft);letter-spacing:.05em;}
+.sum-cell .val{font-family:var(--serif);font-weight:900;font-size:1.3rem;color:var(--wine-deep);}
+.sum-cell .val small{font-size:.8rem;}
+table.detail{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.5rem;}
+table.detail th,table.detail td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:top;}
+table.detail th{font-size:.78rem;color:var(--ink-soft);letter-spacing:.04em;}
+.range-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:.8rem 0 .3rem;border:1px solid var(--line);}
+.range-bar .seg-low{background:var(--paper-deep);flex:1;}
+.range-bar .seg-mid{background:var(--gold-soft);flex:1;}
+.range-bar .seg-high{background:var(--wine-soft);flex:1;}
+.range-cap{display:flex;justify-content:space-between;font-size:.74rem;color:var(--ink-faint);}
+
+/* ---------- PR ---------- */
+.pr-box{
+  margin:2.2rem 0 0;background:var(--paper-deep);border:1px dashed var(--gold-soft);
+  padding:1.3rem 1.4rem;text-align:center;
+}
+.pr-box h2{font-family:var(--serif);font-size:1rem;font-weight:700;}
+.pr-box p{font-size:.83rem;color:var(--ink-soft);margin:.35rem 0 0;line-height:1.8;}
+.pr-box .pr-links{margin-top:.6rem;}
+
+/* ---------- 関連リンク・注意書き・フッター ---------- */
+.related{margin:2.2rem 0 0;}
+.related h2{font-family:var(--serif);font-size:1.1rem;font-weight:900;margin-bottom:.6rem;}
+.related ul{list-style:none;}
+.related li{border-bottom:1px solid var(--line);}
+.related a{display:block;padding:.65rem .2rem;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink);}
+.related a:hover{color:var(--wine);}
+.related .arr{color:var(--wine);margin-left:.4rem;}
+.disclaimer{
+  margin:2.2rem 0;background:var(--paper-deep);border-radius:10px;padding:1.1rem 1.2rem;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.disclaimer h2{font-size:.95rem;font-family:var(--serif);color:var(--ink);margin-bottom:.4rem;}
+.disclaimer ul{padding-left:1.2rem;}
+.site-foot{border-top:1px solid var(--line);margin-top:2.6rem;padding:1.4rem 0 2.2rem;text-align:center;font-size:.82rem;color:var(--ink-faint);}
+.site-foot a{color:var(--ink-soft);font-weight:600;text-decoration:none;}
+.site-foot a:hover{color:var(--wine);}
+
+@media (max-width:640px){
+  .tool-card{padding:1.3rem 1rem;}
+  .sum-grid{grid-template-columns:1fr;}
+  .item{padding:1rem;}
+}
+@media print{
+  .tool-card,.result-actions,.site-head,.hero p,.pr-box{display:none;}
+  body{background:#fff;}
+  .item{break-inside:avoid;border:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="logo" href="../../">ギフト選び<span class="accent">ナビ</span><small>FREE TOOL</small></a>
+    <a class="head-link" href="../../">記事一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">FREE TOOL</p>
+    <h1>内祝い・お返し<br>金額計算ツール</h1>
+    <p>出産祝いや結婚祝い、香典をいただいたとき、「お返しはいくらくらい？」と迷う場面は多いものです。いただいた金額を入れるだけで、半返し〜3分の1返しの目安金額帯と、その金額帯で選びやすい品物のカテゴリを表示します。</p>
+  </section>
+
+  <section class="tool-card" aria-label="入力フォーム">
+    <div class="num-field">
+      <label class="field-label" for="scene">お返しの場面</label>
+      <select id="scene">
+        <option value="uchiwai" selected>内祝い（出産・結婚などのお祝い返し）</option>
+        <option value="koden">香典返し</option>
+        <option value="kaiki">快気祝い（退院・全快のお礼）</option>
+        <option value="other">その他のお礼・お返し</option>
+      </select>
+    </div>
+    <div class="num-field">
+      <label class="field-label" for="amount">いただいた金額（円）</label>
+      <input type="number" id="amount" min="0" max="10000000" step="500" value="10000" inputmode="numeric">
+      <p class="unit-note">品物でいただいた場合は、その品物の価格の目安を入れてください。複数人から連名でいただいた場合は総額を入れて計算できます。</p>
+    </div>
+    <button type="button" class="btn" id="calc">お返しの目安を計算する</button>
+    <p class="form-error" id="form-error">いただいた金額を1円以上で入力してください。</p>
+    <p class="privacy-note">入力した金額は、お使いのブラウザの中だけで計算に使われます。サーバーへの送信や保存は一切行いません。</p>
+  </section>
+
+  <section aria-live="polite">
+    <div class="result-head" id="result-head">
+      <h2>お返しの目安</h2>
+      <p id="result-sub"></p>
+    </div>
+    <div class="result-grid" id="result-grid"></div>
+    <div class="result-actions" id="result-actions">
+      <button type="button" class="btn-sub" id="print-btn">この結果を印刷する</button>
+    </div>
+  </section>
+
+  <section class="pr-box">
+    <h2>お返し選びに（PR）</h2>
+    <p>金額帯が決まったら、相手に選んでもらえるカタログギフトや、消えものの定番をチェックしてみてください。</p>
+    <div class="pr-links">
+    <p style="text-align:center;margin:16px 0 4px;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDN+F9JJKI+5FZK+5YJRM" rel="nofollow">オンリーワンのカスタマイズカタログギフト</a>
+    <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGUDN+F9JJKI+5FZK+5YJRM" alt=""></p>
+    <p style="text-align:center;margin:16px 0 4px;"><a href="//af.moshimo.com/af/c/click?a_id=5937139&p_id=3225&pc_id=7587&pl_id=42140" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>産地直送のフルーツギフト「食べチョクフルーツ」をチェックする</a><img src="//i.moshimo.com/af/i/impression?a_id=5937139&p_id=3225&pc_id=7587&pl_id=42140" width="1" height="1" style="border:none;" loading="lazy"></p>
+    <p style="text-align:center;margin:16px 0 4px;"><a href="//af.moshimo.com/af/c/click?a_id=5926968&p_id=170&pc_id=185&pl_id=4064" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Amazonでギフトを探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5926968&p_id=170&pc_id=185&pl_id=4064" width="1" height="1" style="border:none;" loading="lazy"></p>
+    </div>
+  </section>
+
+  <nav class="related">
+    <h2>あわせて読みたい</h2>
+    <ul>
+      <li><a href="../../uchiwai.html">内祝い・お返しの基本｜半返しの目安、贈る時期、品物のタイプ<span class="arr">→</span></a></li>
+      <li><a href="../../koden-gaeshi.html">香典返しの基本｜時期・相場の目安と品物の選び方<span class="arr">→</span></a></li>
+      <li><a href="../../catalog.html">カタログギフトの選び方｜コース価格と掲載点数、交換の手間、デジタル型<span class="arr">→</span></a></li>
+      <li><a href="../../yosan.html">予算別ギフトの考え方｜3,000円・5,000円・10,000円の価格帯ごとに<span class="arr">→</span></a></li>
+      <li><a href="../gift-budget-planner/">ギフト予算プランナー｜年間の贈り物の予算合計と月平均を計算<span class="arr">→</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="disclaimer">
+    <h2>ご利用にあたって</h2>
+    <ul>
+      <li>このツールの金額は、一般的な慣習とされる「半返し（いただいた金額の半分程度）」から「3分の1返し」までの目安を表示したものです。相場は相手との関係性や地域の慣習によって変わります。</li>
+      <li>職場の同僚同士など、相手に気を遣わせたくない間柄では3分の1程度に抑えることもあります。逆に、目上の方や特にお世話になった方には半返しを基本にすると無難です。</li>
+      <li>金額は100円単位に切り上げて表示しています。実際に選ぶ品物の価格が目安帯の中に収まればよく、ぴったり一致させる必要はありません。送料がかかる場合は、品物代とは別に考えるのが一般的です。</li>
+      <li>お返しを贈る時期の目安は、お祝いなら1か月以内、香典返しは忌明け（四十九日）後が目安です。詳しくは各記事で解説しています。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="../../">ギフト選びナビ</a> の無料ツールです</p>
+  <p>贈り物の相場とマナーの詳しい解説はサイト内の記事をご覧ください。</p>
+  <p style="margin-top:.6rem;">© ギフト編集部</p>
+</footer>
+
+<script>
+'use strict';
+/* ================================================================
+   計算ロジック
+   半返し = いただいた金額 × 1/2、3分の1返し = 金額 × 1/3
+   いずれも100円単位に切り上げて「目安金額帯」として表示する。
+   金額帯カテゴリは目安金額帯の上限（半返し額）で判定する。
+   ================================================================ */
+var SCENES = {
+  uchiwai: {
+    label: '内祝い',
+    note: '内祝いは半返しが基本の目安です。相手が気を遣いそうな間柄では、帯の下の方（3分の1寄り）でも失礼にはあたりません。'
+  },
+  koden: {
+    label: '香典返し',
+    note: '香典返しは半返しが基本とされます。当日返しで一部をお返ししている場合は、その分を差し引いた残りで考えます。'
+  },
+  kaiki: {
+    label: '快気祝い',
+    note: '快気祝いは半返し〜3分の1返しが目安です。「病気が去る＝消える」という意味で、消えものを選ぶのが定番です。'
+  },
+  other: {
+    label: 'その他のお礼・お返し',
+    note: '一般的なお礼のお返しは、半返しから3分の1返しの範囲が目安です。お礼の気持ちが伝わる範囲で、相手の負担にならない額を選びます。'
+  }
+};
+var BANDS = [
+  { max: 1500, name: '〜1,500円の帯', cats: 'お菓子の小分けセット、タオル・ハンカチ、入浴剤などの消えもの小物', tip: '少額のお返しは「消えもの」の小物が無難です。個包装のお菓子は配りやすく、相手の好みも選びにくい品目です。' },
+  { max: 3000, name: '1,500円〜3,000円の帯', cats: '焼き菓子の詰め合わせ、洗剤ギフトセット、タオルのセット', tip: '内祝いの中心帯です。日持ちする焼き菓子や、家庭で必ず使う洗剤・タオルは、相手の年代を問わず選びやすい組み合わせです。' },
+  { max: 5000, name: '3,000円〜5,000円の帯', cats: 'カタログギフト（3,000円台コース）、グルメギフト、今治タオルなどのタオルセット', tip: '相手の好みが分からない場合は、選んでもらえるカタログギフトが候補になります。コース価格と実際に選べる品物の価値の関係は、選び方の記事もご覧ください。' },
+  { max: 10000, name: '5,000円〜10,000円の帯', cats: 'カタログギフト（5,000円台コース）、ブランドタオル、産地直送のグルメ・フルーツ', tip: 'しっかりしたお返しの帯です。食品は賞味期限と届け先の在宅状況に配慮し、冷蔵品は事前に一報入れるのが丁寧です。' },
+  { max: Infinity, name: '10,000円以上の帯', cats: 'カタログギフトの上位コース、現金と品物の組み合わせ、体験型ギフト', tip: '高額のお返しは、品物だけで合わせようとすると相手の好みとずれることがあります。上位コースのカタログギフトか、品物＋少額の組み合わせが現実的です。' }
+];
+var MAX_AMOUNT = 10000000;
+
+function roundUp100(n) {
+  return Math.ceil(n / 100) * 100;
+}
+function formatYen(n) {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcOkaeshi(amount, sceneKey) {
+  var v = parseInt(amount, 10);
+  if (isNaN(v) || v < 1) return null;
+  if (v > MAX_AMOUNT) v = MAX_AMOUNT;
+  var half = roundUp100(v / 2);
+  var third = roundUp100(v / 3);
+  var band = null;
+  for (var i = 0; i < BANDS.length; i++) {
+    if (half <= BANDS[i].max) { band = BANDS[i]; break; }
+  }
+  return {
+    amount: v,
+    half: half,
+    third: third,
+    scene: SCENES[sceneKey] || SCENES.uchiwai,
+    band: band
+  };
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function renderResult(r) {
+  var html = '';
+  html += '<article class="item cat-main">'
+    + '<div class="item-head"><span class="chip">' + esc(r.scene.label) + '</span></div>'
+    + '<h3>お返しの目安金額帯</h3>'
+    + '<p class="big"><span class="num">' + formatYen(r.third) + '</span> 円 〜 <span class="num">' + formatYen(r.half) + '</span> 円</p>'
+    + '<p class="formula">いただいた金額 ' + formatYen(r.amount) + ' 円に対して、3分の1返し（約' + formatYen(r.third) + '円）〜半返し（約' + formatYen(r.half) + '円）の範囲が目安です。</p>'
+    + '<div class="sum-grid">'
+    + '<div class="sum-cell"><p class="cap">半返し（基本の目安）</p><p class="val">' + formatYen(r.half) + '<small> 円</small></p></div>'
+    + '<div class="sum-cell"><p class="cap">3分の1返し（控えめな目安）</p><p class="val">' + formatYen(r.third) + '<small> 円</small></p></div>'
+    + '</div>'
+    + '<div class="range-bar"><span class="seg-low"></span><span class="seg-mid"></span><span class="seg-high"></span></div>'
+    + '<div class="range-cap"><span>控えめ</span><span>目安帯</span><span>しっかり</span></div>'
+    + '<p class="note">' + esc(r.scene.note) + '</p>'
+    + '</article>';
+  html += '<article class="item">'
+    + '<div class="item-head"><span class="chip">品物のカテゴリ</span><span class="chip">' + esc(r.band.name) + '</span></div>'
+    + '<h3>この金額帯で選びやすい品物</h3>'
+    + '<p class="note" style="margin-top:.2rem;">' + esc(r.band.cats) + '</p>'
+    + '<p class="note">' + esc(r.band.tip) + '</p>'
+    + '</article>';
+  html += '<article class="item">'
+    + '<div class="item-head"><span class="chip">進め方</span></div>'
+    + '<h3>金額が決まったら</h3>'
+    + '<p class="note">まず帯の中で予算を1つ決め、品物のタイプ（消えもの／残るもの／選んでもらうもの）から絞ると迷いが減ります。のし紙の表書きは場面で変わるため、内祝い・香典返しの各記事で確認してから手配するのがおすすめです。</p>'
+    + '</article>';
+  return html;
+}
+
+/* ================================================================
+   画面初期化（ブラウザ環境でのみ実行）
+   ================================================================ */
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.getElementById) {
+  document.addEventListener('DOMContentLoaded', function () {
+    var error = document.getElementById('form-error');
+    var head = document.getElementById('result-head');
+    var sub = document.getElementById('result-sub');
+    var grid = document.getElementById('result-grid');
+    var actions = document.getElementById('result-actions');
+
+    function calc() {
+      var r = calcOkaeshi(document.getElementById('amount').value, document.getElementById('scene').value);
+      if (!r) {
+        error.style.display = 'block';
+        return;
+      }
+      error.style.display = 'none';
+      sub.textContent = r.scene.label + 'として、いただいた ' + formatYen(r.amount) + ' 円で計算しました。金額は目安ですので、相手との関係性で帯の中から調整してください。';
+      grid.innerHTML = renderResult(r);
+      head.style.display = 'block';
+      actions.style.display = 'block';
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('calc').addEventListener('click', calc);
+    document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+  });
+}
+</script>
+</body>
+</html>
