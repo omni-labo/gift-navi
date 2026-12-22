@@ -20,3 +20,6 @@ https://omni-labo.github.io/gift-navi/tools/gift-budget-planner/
 https://omni-labo.github.io/gift-navi/tools/okaeshi-calculator/
 https://omni-labo.github.io/gift-navi/policy.html
 https://omni-labo.github.io/gift-navi/tools/gift-diagnosis/
+https://omni-labo.github.io/gift-navi/otoshidama.html
+https://omni-labo.github.io/gift-navi/taishoku.html
+https://omni-labo.github.io/gift-navi/valentine-yosan.html
