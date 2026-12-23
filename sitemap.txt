@@ -23,3 +23,8 @@ https://omni-labo.github.io/gift-navi/tools/gift-diagnosis/
 https://omni-labo.github.io/gift-navi/otoshidama.html
 https://omni-labo.github.io/gift-navi/taishoku.html
 https://omni-labo.github.io/gift-navi/valentine-yosan.html
+https://omni-labo.github.io/gift-navi/whiteday-okaeshi-yosan.html
+https://omni-labo.github.io/gift-navi/sotsugyo-iwai-souba.html
+https://omni-labo.github.io/gift-navi/hahanohi-yosan.html
+https://omni-labo.github.io/gift-navi/nyuen-iwai-souba.html
+https://omni-labo.github.io/gift-navi/sensei-kansha-gift.html
